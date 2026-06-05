@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mi Pequeño Mexican Market — Edmond, Oklahoma</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --green:    #006847;
+      --green-lt: #00a86b;
+      --red:      #ce1126;
+      --red-lt:   #e83347;
+      --cream:    #fdf8f0;
+      --warm:     #f5ede0;
+      --dark:     #0d1a0f;
+      --dark2:    #142018;
+      --text:     #1a2b1c;
+      --text-lt:  #4a6b4e;
+      --gold:     #c8902a;
+      --gold-lt:  #e5b04a;
+      --glass-bg: rgba(253,248,240,0.55);
+      --glass-border: rgba(0,104,71,0.22);
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--warm); }
+    ::-webkit-scrollbar-thumb { background: var(--green); border-radius: 3px; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 900;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5%;
+      height: 68px;
+      background: rgba(13,26,15,0.78);
+      backdrop-filter: blur(20px) saturate(1.6);
+      -webkit-backdrop-filter: blur(20px) saturate(1.6);
+      border-bottom: 1px solid rgba(0,168,107,0.2);
+      transition: background .3s;
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: .65rem;
+      text-decoration: none;
+    }
+    .nav-flag { font-size: 1.3rem; }
+    .nav-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: .02em;
+      line-height: 1.2;
+    }
+    .nav-name span { color: var(--green-lt); }
+    .nav-links { display: flex; gap: 1.8rem; list-style: none; }
+    .nav-links a {
+      color: rgba(255,255,255,.75);
+      text-decoration: none;
+      font-size: .82rem;
+      font-weight: 500;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--green-lt); }
+    .nav-phone {
+      color: var(--green-lt);
+      font-weight: 600;
+      font-size: .88rem;
+      text-decoration: none;
+    }
+
+    /* ── BUTTONS ── */
+    .btn {
+      display: inline-flex; align-items: center; gap: .45rem;
+      padding: .7rem 1.8rem;
+      border-radius: 9999px;
+      font-family: 'Inter', sans-serif;
+      font-size: .83rem;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border: none;
+      text-decoration: none;
+      transition: all .25s;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn::before {
+      content: '';
+      position: absolute; inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(135deg, rgba(255,255,255,.18) 0%, transparent 55%);
+      pointer-events: none;
+    }
+    .btn-green {
+      background: rgba(0,104,71,.22);
+      color: var(--green-lt);
+      border: 1px solid rgba(0,168,107,.5);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 2px 16px rgba(0,104,71,.15), inset 0 1px 0 rgba(255,255,255,.15);
+    }
+    .btn-green:hover {
+      background: rgba(0,104,71,.42);
+      color: #fff;
+      box-shadow: 0 4px 24px rgba(0,104,71,.3);
+      transform: translateY(-1px);
+    }
+    .btn-red {
+      background: rgba(206,17,38,.88);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,.15);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 2px 16px rgba(206,17,38,.25), inset 0 1px 0 rgba(255,255,255,.12);
+    }
+    .btn-red:hover {
+      background: rgba(232,51,71,.95);
+      box-shadow: 0 4px 24px rgba(206,17,38,.4);
+      transform: translateY(-1px);
+    }
+    .btn-outline {
+      background: rgba(255,255,255,.08);
+      color: rgba(255,255,255,.85);
+      border: 1px solid rgba(255,255,255,.28);
+      backdrop-filter: blur(10px);
+    }
+    .btn-outline:hover {
+      background: rgba(255,255,255,.16);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+    .btn-dark {
+      background: var(--dark);
+      color: var(--green-lt);
+      border: 1px solid rgba(0,168,107,.3);
+    }
+    .btn-dark:hover { background: var(--dark2); transform: translateY(-1px); }
+
+    /* ── HERO ── */
+    #hero {
+      position: relative;
+      height: 100vh;
+      min-height: 620px;
+      display: flex; align-items: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(to right, rgba(13,26,15,.92) 42%, rgba(13,26,15,.4) 100%),
+        url('https://images.unsplash.com/photo-1534723452862-4c874018d66d?w=1800&q=80') center/cover no-repeat;
+    }
+    /* Mexican flag stripe accent */
+    .hero-stripe {
+      position: absolute; top: 0; left: 0; bottom: 0; width: 5px;
+      background: linear-gradient(to bottom, var(--green) 33%, #fff 33% 66%, var(--red) 66%);
+      z-index: 3;
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      padding: 0 8%;
+      max-width: 660px;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: rgba(0,104,71,.2);
+      border: 1px solid rgba(0,168,107,.45);
+      backdrop-filter: blur(8px);
+      color: var(--green-lt);
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      padding: .35rem 1rem;
+      border-radius: 9999px;
+      margin-bottom: 1.4rem;
+    }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.6rem, 5.5vw, 4.6rem);
+      font-weight: 900;
+      line-height: 1.06;
+      color: #fff;
+      margin-bottom: 1.2rem;
+    }
+    .hero-title em { font-style: italic; color: var(--green-lt); }
+    .hero-title .red { color: #ff6b7a; }
+    .hero-sub {
+      font-size: 1rem;
+      color: rgba(255,255,255,.7);
+      margin-bottom: 2rem;
+      line-height: 1.75;
+      max-width: 480px;
+    }
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .hero-stats {
+      position: absolute; bottom: 2.8rem; left: 8%;
+      display: flex; gap: 2.8rem; z-index: 2;
+    }
+    .stat { text-align: center; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: var(--green-lt);
+      display: block;
+    }
+    .stat-label {
+      font-size: .68rem;
+      color: rgba(255,255,255,.5);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+    .hero-scroll {
+      position: absolute; bottom: 2.2rem; right: 8%;
+      display: flex; flex-direction: column; align-items: center; gap: .45rem;
+      color: rgba(255,255,255,.35);
+      font-size: .68rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      z-index: 2;
+    }
+    .scroll-line {
+      width: 1px; height: 44px;
+      background: linear-gradient(to bottom, rgba(0,168,107,.6), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+    @keyframes scrollPulse {
+      0%,100% { opacity: .4; } 50% { opacity: 1; }
+    }
+
+    /* ── EXCHANGE RATE WIDGET ── */
+    #exchange {
+      background: linear-gradient(135deg, var(--dark) 0%, var(--dark2) 100%);
+      padding: 2.5rem 8%;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1.5rem;
+      border-top: 1px solid rgba(0,168,107,.15);
+    }
+    .exchange-label {
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.4);
+      margin-bottom: .3rem;
+    }
+    .exchange-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      color: #fff;
+      font-weight: 700;
+    }
+    .exchange-rates {
+      display: flex; gap: 2rem; flex-wrap: wrap;
+    }
+    .rate-card {
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(0,168,107,.22);
+      backdrop-filter: blur(12px);
+      border-radius: 1rem;
+      padding: 1rem 1.6rem;
+      text-align: center;
+      min-width: 140px;
+      position: relative;
+      overflow: hidden;
+    }
+    .rate-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(0,168,107,.5), transparent);
+    }
+    .rate-from {
+      font-size: .7rem;
+      color: rgba(255,255,255,.45);
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      margin-bottom: .25rem;
+    }
+    .rate-value {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--green-lt);
+      display: block;
+    }
+    .rate-to {
+      font-size: .75rem;
+      color: rgba(255,255,255,.55);
+      margin-top: .15rem;
+    }
+    .rate-updated {
+      font-size: .65rem;
+      color: rgba(255,255,255,.3);
+      margin-top: .3rem;
+      display: block;
+    }
+    .exchange-note {
+      font-size: .78rem;
+      color: rgba(255,255,255,.4);
+      max-width: 280px;
+      line-height: 1.6;
+    }
+    .rate-loading { color: rgba(255,255,255,.4); font-size: .85rem; }
+
+    /* ── SECTION COMMONS ── */
+    section { padding: 6.5rem 8%; }
+    .section-label {
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: .6rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.9rem, 3.8vw, 2.9rem);
+      font-weight: 700;
+      color: var(--dark);
+      line-height: 1.15;
+      margin-bottom: .9rem;
+    }
+    .section-title em { color: var(--red); font-style: italic; }
+    .section-sub {
+      color: var(--text-lt);
+      font-size: .97rem;
+      max-width: 500px;
+      line-height: 1.78;
+    }
+    .divider {
+      width: 44px; height: 2px;
+      background: linear-gradient(90deg, var(--green), transparent);
+      margin: 1.3rem 0;
+    }
+
+    /* ── SERVICES / CATEGORIES ── */
+    #servicios { background: var(--warm); }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 1.4rem;
+      margin-top: 3.2rem;
+    }
+    .service-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(16px);
+      border-radius: 1.2rem;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform .3s, box-shadow .3s;
+      position: relative;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(0,168,107,.5), transparent);
+    }
+    .service-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 18px 44px rgba(0,104,71,.13);
+    }
+    .service-img {
+      width: 100%; height: 185px;
+      object-fit: cover; display: block;
+    }
+    .service-body { padding: 1.5rem; }
+    .service-icon { font-size: 1.9rem; margin-bottom: .6rem; display: block; }
+    .service-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: .4rem;
+    }
+    .service-desc {
+      font-size: .85rem;
+      color: var(--text-lt);
+      line-height: 1.65;
+      margin-bottom: 1.1rem;
+    }
+
+    /* ── ENVÍOS DE DINERO ── */
+    #envios {
+      background:
+        linear-gradient(to bottom, rgba(13,26,15,.94), rgba(20,32,24,.97)),
+        url('https://images.unsplash.com/photo-1567427017947-545c5f8d16ad?w=1400&q=80') center/cover fixed;
+      color: #fff;
+    }
+    #envios .section-title { color: #fff; }
+    #envios .section-sub { color: rgba(255,255,255,.62); }
+    .envios-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.3rem;
+      margin-top: 3rem;
+    }
+    .envio-card {
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(0,168,107,.2);
+      backdrop-filter: blur(16px);
+      border-radius: 1.2rem;
+      padding: 1.8rem 1.5rem;
+      position: relative;
+      overflow: hidden;
+      transition: transform .3s, box-shadow .3s;
+    }
+    .envio-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(0,168,107,.5), transparent);
+    }
+    .envio-card:hover { transform: translateY(-4px); box-shadow: 0 14px 36px rgba(0,0,0,.35); }
+    .envio-icon { font-size: 2rem; margin-bottom: .8rem; }
+    .envio-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--green-lt);
+      margin-bottom: .4rem;
+    }
+    .envio-text {
+      font-size: .84rem;
+      color: rgba(255,255,255,.6);
+      line-height: 1.68;
+    }
+    /* Mini exchange in envios */
+    .envio-exchange-inline {
+      margin-top: 3.5rem;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(0,168,107,.22);
+      border-radius: 1.4rem;
+      padding: 2rem 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+    .envio-exchange-text h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      color: var(--green-lt);
+      margin-bottom: .3rem;
+    }
+    .envio-exchange-text p {
+      font-size: .84rem;
+      color: rgba(255,255,255,.5);
+    }
+    .envio-rate-big {
+      text-align: center;
+    }
+    .envio-rate-big .big-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      font-weight: 700;
+      color: #fff;
+      display: block;
+      line-height: 1;
+    }
+    .envio-rate-big .big-label {
+      font-size: .75rem;
+      color: rgba(255,255,255,.4);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      margin-top: .3rem;
+    }
+
+    /* ── HORARIO ── */
+    #horario { background: var(--cream); }
+    .hours-container {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 3.5rem;
+      align-items: start;
+      margin-top: 3rem;
+    }
+    .hours-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(16px);
+      border-radius: 1.4rem;
+      padding: 2.2rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hours-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(0,168,107,.5), transparent);
+    }
+    .hours-card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 1.4rem;
+    }
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: .8rem 0;
+      border-bottom: 1px solid rgba(0,104,71,.08);
+      font-size: .9rem;
+    }
+    .hours-row:last-of-type { border-bottom: none; }
+    .hours-day { font-weight: 600; color: var(--dark); }
+    .hours-time { color: var(--text-lt); }
+    .hours-open {
+      display: inline-flex; align-items: center; gap: .4rem;
+      background: rgba(0,104,71,.1);
+      color: var(--green);
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: .25rem .75rem;
+      border-radius: 9999px;
+      margin-top: 1.2rem;
+    }
+    .hours-open::before {
+      content: '';
+      width: 6px; height: 6px;
+      background: var(--green);
+      border-radius: 50%;
+      animation: pulse 1.8s ease-in-out infinite;
+    }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.3} }
+
+    .contact-card {
+      background: var(--dark);
+      border-radius: 1.4rem;
+      padding: 2.2rem;
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+    }
+    .contact-card::after {
+      content: '🇲🇽';
+      position: absolute;
+      bottom: -.8rem; right: -.5rem;
+      font-size: 7rem;
+      opacity: .07;
+    }
+    .contact-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--green-lt);
+      margin-bottom: 1.4rem;
+    }
+    .contact-item {
+      display: flex; gap: .9rem;
+      margin-bottom: 1.1rem;
+      align-items: flex-start;
+    }
+    .contact-ico {
+      width: 36px; height: 36px;
+      background: rgba(0,168,107,.14);
+      border: 1px solid rgba(0,168,107,.28);
+      border-radius: .6rem;
+      display: flex; align-items: center; justify-content: center;
+      font-size: .95rem;
+      flex-shrink: 0;
+    }
+    .contact-label {
+      font-size: .68rem;
+      color: rgba(255,255,255,.4);
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .contact-value {
+      font-size: .9rem;
+      color: rgba(255,255,255,.88);
+      font-weight: 500;
+      margin-top: .12rem;
+    }
+    .contact-value a { color: inherit; text-decoration: none; }
+    .map-embed {
+      border-radius: 1rem;
+      overflow: hidden;
+      margin-top: 1.3rem;
+      height: 195px;
+      border: 1px solid rgba(0,168,107,.18);
+    }
+    .map-embed iframe { width: 100%; height: 100%; border: none; }
+
+    /* ── CTA BANNER ── */
+    .cta-banner {
+      background: linear-gradient(135deg, var(--green) 0%, #003d28 60%, var(--red) 100%);
+      padding: 5rem 8%;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-banner::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url('https://images.unsplash.com/photo-1534723452862-4c874018d66d?w=1000&q=50') center/cover;
+      opacity: .06;
+    }
+    .cta-banner-label {
+      font-size: .7rem; font-weight: 700; letter-spacing: .14em;
+      text-transform: uppercase; color: rgba(255,255,255,.55); margin-bottom: .6rem;
+    }
+    .cta-banner-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.9rem, 4vw, 2.9rem);
+      font-weight: 700; color: #fff; margin-bottom: .9rem; position: relative;
+    }
+    .cta-banner-sub {
+      color: rgba(255,255,255,.68); font-size: .97rem;
+      max-width: 440px; margin: 0 auto 2rem; line-height: 1.75; position: relative;
+    }
+    .cta-banner-btns {
+      display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; position: relative;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark);
+      padding: 4.5rem 8% 2rem;
+      color: rgba(255,255,255,.55);
+    }
+    .footer-flag-bar {
+      height: 3px;
+      background: linear-gradient(90deg, var(--green) 33%, #fff 33% 66%, var(--red) 66%);
+      margin-bottom: 3rem;
+      border-radius: 9999px;
+      opacity: .6;
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1fr;
+      gap: 3.5rem;
+      padding-bottom: 2.8rem;
+      border-bottom: 1px solid rgba(255,255,255,.06);
+    }
+    .footer-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--green-lt);
+      margin-bottom: .6rem;
+    }
+    .footer-tagline { font-size: .85rem; line-height: 1.72; margin-bottom: 1.3rem; }
+    .footer-col-title {
+      font-size: .68rem; font-weight: 700; letter-spacing: .12em;
+      text-transform: uppercase; color: rgba(255,255,255,.35); margin-bottom: 1.1rem;
+    }
+    .footer-links { list-style: none; }
+    .footer-links li { margin-bottom: .55rem; }
+    .footer-links a {
+      color: rgba(255,255,255,.55); text-decoration: none;
+      font-size: .85rem; transition: color .2s;
+    }
+    .footer-links a:hover { color: var(--green-lt); }
+    .footer-bottom {
+      padding-top: 1.8rem;
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: .78rem; flex-wrap: wrap; gap: .8rem;
+    }
+
+    /* ── MODALS ── */
+    .modal-overlay {
+      position: fixed; inset: 0;
+      background: rgba(5,12,7,.72);
+      backdrop-filter: blur(8px);
+      z-index: 9990;
+      display: none; align-items: center; justify-content: center;
+      padding: 1.5rem;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal {
+      background: var(--cream);
+      border-radius: 1.4rem;
+      max-width: 680px; width: 100%;
+      max-height: 88vh; overflow-y: auto;
+      position: relative;
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 28px 72px rgba(0,0,0,.35);
+    }
+    .modal-hero { height: 220px; object-fit: cover; width: 100%; border-radius: 1.4rem 1.4rem 0 0; display: block; }
+    .modal-body { padding: 1.8rem 2.2rem 2.2rem; }
+    .modal-label { font-size: .68rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--green); margin-bottom: .45rem; }
+    .modal-title { font-family: 'Playfair Display', serif; font-size: 1.7rem; font-weight: 700; color: var(--dark); margin-bottom: .9rem; }
+    .modal-text { font-size: .88rem; color: var(--text-lt); line-height: 1.76; margin-bottom: 1.1rem; }
+    .modal-list { list-style: none; margin-bottom: 1.4rem; }
+    .modal-list li { display: flex; align-items: flex-start; gap: .55rem; font-size: .86rem; color: var(--text); margin-bottom: .45rem; }
+    .modal-list li::before { content: '✦'; color: var(--green); flex-shrink: 0; margin-top: 2px; }
+    .modal-close {
+      position: absolute; top: .9rem; right: .9rem;
+      width: 36px; height: 36px;
+      background: rgba(13,26,15,.7);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 50%;
+      color: #fff; font-size: 1rem;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: background .2s;
+    }
+    .modal-close:hover { background: var(--red); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 860px) {
+      .nav-links { display: none; }
+      section { padding: 4.5rem 5%; }
+      .hero-content { padding: 0 5%; max-width: 100%; }
+      .hero-stats { left: 5%; gap: 1.8rem; }
+      #exchange { padding: 2rem 5%; }
+      .hours-container { grid-template-columns: 1fr; gap: 1.5rem; }
+      .footer-top { grid-template-columns: 1fr; gap: 1.8rem; }
+    }
+    @media (max-width: 560px) {
+      .hero-stats { display: none; }
+      .hero-btns { flex-direction: column; }
+      .exchange-rates { gap: 1rem; }
+      .envio-exchange-inline { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">
+    <span class="nav-flag">🇲🇽</span>
+    <div class="nav-name">Mi Pequeño <span>Mexican Market</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#servicios">Productos</a></li>
+    <li><a href="#envios">Envíos</a></li>
+    <li><a href="#horario">Horario</a></li>
+    <li><a href="#horario">Ubicación</a></li>
+  </ul>
+  <a href="tel:4053054003" class="nav-phone">(405) 305-4003</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-stripe"></div>
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <span class="hero-badge">🇲🇽 100% Productos Mexicanos · Edmond, Oklahoma</span>
+    <h1 class="hero-title">La tienda <em>más grande</em> de productos <span class="red">mexicanos</span> en OK</h1>
+    <p class="hero-sub">Ven y conócenos. Abarrotes, carnicería, panadería, bebidas, botanas y mucho más — todo directo de México para tu familia.</p>
+    <div class="hero-btns">
+      <a href="#servicios" class="btn btn-green">Ver Productos</a>
+      <a href="#envios" class="btn btn-outline">💸 Envíos de Dinero</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat">
+      <span class="stat-num">100%</span>
+      <span class="stat-label">Productos Mexicanos</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">7</span>
+      <span class="stat-label">Días a la Semana</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">OK</span>
+      <span class="stat-label">La Más Grande</span>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    Scroll
+  </div>
+</section>
+
+<!-- TIPO DE CAMBIO EN VIVO -->
+<div id="exchange">
+  <div>
+    <div class="exchange-label">Actualizado en tiempo real</div>
+    <div class="exchange-title">💱 Tipo de Cambio Hoy</div>
+  </div>
+  <div class="exchange-rates">
+    <div class="rate-card">
+      <div class="rate-from">🇺🇸 1 Dólar (USD)</div>
+      <span class="rate-value" id="rate-usd-mxn"><span class="rate-loading">Cargando…</span></span>
+      <div class="rate-to">🇲🇽 Pesos Mexicanos (MXN)</div>
+      <span class="rate-updated" id="rate-time"></span>
+    </div>
+    <div class="rate-card">
+      <div class="rate-from">🇲🇽 100 Pesos (MXN)</div>
+      <span class="rate-value" id="rate-mxn-usd"><span class="rate-loading">…</span></span>
+      <div class="rate-to">🇺🇸 Dólares (USD)</div>
+    </div>
+  </div>
+  <p class="exchange-note">Tipo de cambio de referencia. Para envíos de dinero visítanos en tienda — ofrecemos tasas competitivas.</p>
+</div>
+
+<!-- PRODUCTOS / CATEGORÍAS -->
+<section id="servicios">
+  <div class="section-label">Lo Que Ofrecemos</div>
+  <h2 class="section-title">Nuestros <em>Productos</em></h2>
+  <div class="divider"></div>
+  <p class="section-sub">Todo lo que necesitas de México bajo un mismo techo. Calidad garantizada, precios justos.</p>
+
+  <div class="services-grid">
+    <div class="service-card" onclick="openModal('abarrotes')">
+      <img class="service-img" src="https://images.unsplash.com/photo-1604719312566-8912e9227c6a?w=600&q=80" alt="Abarrotes" />
+      <div class="service-body">
+        <span class="service-icon">🛒</span>
+        <div class="service-name">Abarrotes</div>
+        <p class="service-desc">Arroz, frijoles, salsas, moles, chiles, especias y todo lo esencial de la despensa mexicana.</p>
+        <span class="btn btn-dark" style="cursor:pointer">Ver más →</span>
+      </div>
+    </div>
+    <div class="service-card" onclick="openModal('carniceria')">
+      <img class="service-img" src="https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?w=600&q=80" alt="Carnicería" />
+      <div class="service-body">
+        <span class="service-icon">🥩</span>
+        <div class="service-name">Carnicería</div>
+        <p class="service-desc">Carne fresca: res, puerco, pollo y chorizo. Cortada al momento a tu gusto.</p>
+        <span class="btn btn-dark" style="cursor:pointer">Ver más →</span>
+      </div>
+    </div>
+    <div class="service-card" onclick="openModal('panaderia')">
+      <img class="service-img" src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=600&q=80" alt="Panadería" />
+      <div class="service-body">
+        <span class="service-icon">🍞</span>
+        <div class="service-name">Panadería</div>
+        <p class="service-desc">Pan dulce, conchas, cuernos, empanadas y pan artesanal mexicano recién hecho.</p>
+        <span class="btn btn-dark" style="cursor:pointer">Ver más →</span>
+      </div>
+    </div>
+    <div class="service-card" onclick="openModal('bebidas')">
+      <img class="service-img" src="https://images.unsplash.com/photo-1534353436294-0dbd4bdac845?w=600&q=80" alt="Bebidas" />
+      <div class="service-body">
+        <span class="service-icon">🥤</span>
+        <div class="service-name">Bebidas &amp; Refrescos</div>
+        <p class="service-desc">Jarritos, Jumex, aguas frescas, tepache, horchata y refrescos importados de México.</p>
+        <span class="btn btn-dark" style="cursor:pointer">Ver más →</span>
+      </div>
+    </div>
+    <div class="service-card" onclick="openModal('botanas')">
+      <img class="service-img" src="https://images.unsplash.com/photo-1621939514649-280e2ee25f60?w=600&q=80" alt="Botanas" />
+      <div class="service-body">
+        <span class="service-icon">🌶️</span>
+        <div class="service-name">Botanas &amp; Dulces</div>
+        <p class="service-desc">Takis, Sabritas, dulces mexicanos, paletas, mazapán, pulparindos y más sabores de casa.</p>
+        <span class="btn btn-dark" style="cursor:pointer">Ver más →</span>
+      </div>
+    </div>
+    <div class="service-card" onclick="openModal('lacteos')">
+      <img class="service-img" src="https://images.unsplash.com/photo-1550583724-b2692b85b150?w=600&q=80" alt="Lácteos" />
+      <div class="service-body">
+        <span class="service-icon">🧀</span>
+        <div class="service-name">Lácteos &amp; Frescos</div>
+        <p class="service-desc">Quesos mexicanos, crema, mantequilla, tortillas frescas y productos lácteos de calidad.</p>
+        <span class="btn btn-dark" style="cursor:pointer">Ver más →</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ENVÍOS DE DINERO -->
+<section id="envios">
+  <div class="section-label">Servicio Financiero</div>
+  <h2 class="section-title">Envíos de <em>Dinero</em></h2>
+  <div class="divider" style="background:linear-gradient(90deg,var(--green-lt),transparent)"></div>
+  <p class="section-sub">Mandamos dinero a México y toda Latinoamérica. Rápido, seguro y con las mejores tasas de cambio.</p>
+
+  <div class="envios-grid">
+    <div class="envio-card">
+      <div class="envio-icon">⚡</div>
+      <div class="envio-name">Envío Rápido</div>
+      <p class="envio-text">Tu familia recibe el dinero en minutos. Servicio disponible durante todo nuestro horario de atención.</p>
+    </div>
+    <div class="envio-card">
+      <div class="envio-icon">🔒</div>
+      <div class="envio-name">100% Seguro</div>
+      <p class="envio-text">Proceso verificado y confiable. Tus transacciones están protegidas en todo momento.</p>
+    </div>
+    <div class="envio-card">
+      <div class="envio-icon">💰</div>
+      <div class="envio-name">Mejor Tipo de Cambio</div>
+      <p class="envio-text">Ofrecemos tasas competitivas para que tu familia reciba más pesos por cada dólar enviado.</p>
+    </div>
+    <div class="envio-card">
+      <div class="envio-icon">🌎</div>
+      <div class="envio-name">A Todo México</div>
+      <p class="envio-text">Enviamos a cualquier estado de la República Mexicana y otros países de Latinoamérica.</p>
+    </div>
+  </div>
+
+  <div class="envio-exchange-inline">
+    <div class="envio-exchange-text">
+      <h3>💱 Tipo de cambio en este momento</h3>
+      <p>Referencia de mercado · Visítanos para conocer nuestra tasa</p>
+    </div>
+    <div class="envio-rate-big">
+      <span class="big-num" id="rate-big">—</span>
+      <div class="big-label">MXN por cada USD</div>
+    </div>
+    <a href="tel:4053054003" class="btn btn-green">📞 Llamar para preguntar</a>
+  </div>
+</section>
+
+<!-- HORARIO Y CONTACTO -->
+<section id="horario">
+  <div class="section-label">Visítanos</div>
+  <h2 class="section-title">Horario &amp; <em>Ubicación</em></h2>
+  <div class="divider"></div>
+
+  <div class="hours-container">
+    <div>
+      <div class="hours-card">
+        <div class="hours-card-title">🕐 Horario de Atención</div>
+        <div class="hours-row">
+          <span class="hours-day">Lunes – Viernes</span>
+          <span class="hours-time">7:00 AM – 8:00 PM</span>
+        </div>
+        <div class="hours-row">
+          <span class="hours-day">Sábado</span>
+          <span class="hours-time">9:00 AM – 8:00 PM</span>
+        </div>
+        <div class="hours-row">
+          <span class="hours-day">Domingo</span>
+          <span class="hours-time">9:00 AM – 7:00 PM</span>
+        </div>
+        <span class="hours-open">Abierto todos los días</span>
+      </div>
+    </div>
+    <div>
+      <div class="contact-card">
+        <div class="contact-title">Contáctanos</div>
+        <div class="contact-item">
+          <div class="contact-ico">📞</div>
+          <div>
+            <div class="contact-label">Teléfono</div>
+            <div class="contact-value"><a href="tel:4053054003">(405) 305-4003</a></div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-ico">✉️</div>
+          <div>
+            <div class="contact-label">Correo Electrónico</div>
+            <div class="contact-value"><a href="mailto:mipequenomexicanmarket21@gmail.com">mipequenomexicanmarket21@gmail.com</a></div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-ico">📍</div>
+          <div>
+            <div class="contact-label">Dirección</div>
+            <div class="contact-value">6801 I-35 Industrial Blvd<br>Edmond, OK 73034</div>
+          </div>
+        </div>
+        <div class="map-embed">
+          <iframe
+            src="https://maps.google.com/maps?q=6801+I-35+Industrial+Blvd+Edmond+OK+73034&output=embed"
+            allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-banner">
+  <div class="cta-banner-label">🇲🇽 Edmond, Oklahoma</div>
+  <h2 class="cta-banner-title">¡Ven y Conócenos!</h2>
+  <p class="cta-banner-sub">La tienda de productos 100% mexicanos más grande de Oklahoma. Tu familia merece lo mejor de casa.</p>
+  <div class="cta-banner-btns">
+    <a href="tel:4053054003" class="btn btn-green">📞 (405) 305-4003</a>
+    <a href="#horario" class="btn btn-outline">📍 Ver Ubicación</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-flag-bar"></div>
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand">🇲🇽 Mi Pequeño Mexican Market</div>
+      <p class="footer-tagline">La tienda con productos 100% Mexicanos más grande de Oklahoma. Ven y conócenos — tu sabor de hogar está aquí.</p>
+      <a href="tel:4053054003" class="btn btn-green" style="font-size:.76rem;padding:.5rem 1.3rem;">(405) 305-4003</a>
+    </div>
+    <div>
+      <div class="footer-col-title">Navegación</div>
+      <ul class="footer-links">
+        <li><a href="#servicios">Nuestros Productos</a></li>
+        <li><a href="#envios">Envíos de Dinero</a></li>
+        <li><a href="#horario">Horario</a></li>
+        <li><a href="#horario">Ubicación &amp; Contacto</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Horario</div>
+      <ul class="footer-links">
+        <li><a href="#">Lun – Vie: 7am – 8pm</a></li>
+        <li><a href="#">Sábado: 9am – 8pm</a></li>
+        <li><a href="#">Domingo: 9am – 7pm</a></li>
+      </ul>
+      <div style="margin-top:1.4rem">
+        <div class="footer-col-title">Dirección</div>
+        <p style="font-size:.83rem;line-height:1.75">6801 I-35 Industrial Blvd<br>Edmond, OK 73034</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2024 Mi Pequeño Mexican Market · Edmond, Oklahoma</span>
+    <span><a href="mailto:mipequenomexicanmarket21@gmail.com">mipequenomexicanmarket21@gmail.com</a></span>
+  </div>
+</footer>
+
+<!-- MODALS -->
+<div id="modal-abarrotes" class="modal-overlay" onclick="closeOut(event,'abarrotes')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('abarrotes')">✕</button>
+    <img class="modal-hero" src="https://images.unsplash.com/photo-1604719312566-8912e9227c6a?w=800&q=80" alt="Abarrotes" />
+    <div class="modal-body">
+      <div class="modal-label">Abarrotes · Despensa Completa</div>
+      <h2 class="modal-title">Abarrotes Mexicanos</h2>
+      <p class="modal-text">Todo lo que necesitas para cocinar los platillos de casa. Importamos directamente los mejores productos de México para que nunca te falte nada.</p>
+      <ul class="modal-list">
+        <li>Arroz, frijoles, lentejas y granos</li>
+        <li>Chiles secos: ancho, mulato, pasilla, guajillo, chipotle</li>
+        <li>Salsas, moles, adobos y pipián</li>
+        <li>Especias mexicanas y hierbas de olor</li>
+        <li>Harinas Maseca, Minsa y maíz pozolero</li>
+        <li>Aceites, vinagres y condimentos importados</li>
+      </ul>
+      <a href="tel:4053054003" class="btn btn-red">📞 Llamar para preguntar disponibilidad</a>
+    </div>
+  </div>
+</div>
+
+<div id="modal-carniceria" class="modal-overlay" onclick="closeOut(event,'carniceria')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('carniceria')">✕</button>
+    <img class="modal-hero" src="https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?w=800&q=80" alt="Carnicería" />
+    <div class="modal-body">
+      <div class="modal-label">Carnicería · Carne Fresca</div>
+      <h2 class="modal-title">Carnicería</h2>
+      <p class="modal-text">Carne fresca cortada al momento. Nuestro carnicero prepara exactamente lo que necesitas para tus tacos, asados, guisos y más.</p>
+      <ul class="modal-list">
+        <li>Res: arrachera, bistec, milanesa, carne molida</li>
+        <li>Cerdo: chuletas, costillas, carnitas, chicharrón</li>
+        <li>Pollo entero, piernas, pechugas y alas</li>
+        <li>Chorizo mexicano y longaniza</li>
+        <li>Marinadas y adobos especiales</li>
+      </ul>
+      <a href="tel:4053054003" class="btn btn-red">📞 Hacer pedido por teléfono</a>
+    </div>
+  </div>
+</div>
+
+<div id="modal-panaderia" class="modal-overlay" onclick="closeOut(event,'panaderia')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('panaderia')">✕</button>
+    <img class="modal-hero" src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=800&q=80" alt="Panadería" />
+    <div class="modal-body">
+      <div class="modal-label">Panadería · Pan Artesanal</div>
+      <h2 class="modal-title">Panadería Mexicana</h2>
+      <p class="modal-text">El sabor auténtico del pan mexicano recién hecho. Ideal para el desayuno, la merienda o para acompañar tu café de olla.</p>
+      <ul class="modal-list">
+        <li>Conchas, cuernos y polvorones</li>
+        <li>Empanadas dulces y saladas</li>
+        <li>Pan de muerto (temporada)</li>
+        <li>Rosca de Reyes (temporada)</li>
+        <li>Teleras y bolillos frescos</li>
+        <li>Pasteles y bizcochos para ocasiones especiales</li>
+      </ul>
+      <a href="tel:4053054003" class="btn btn-red">📞 Encargar tu pan favorito</a>
+    </div>
+  </div>
+</div>
+
+<div id="modal-bebidas" class="modal-overlay" onclick="closeOut(event,'bebidas')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('bebidas')">✕</button>
+    <img class="modal-hero" src="https://images.unsplash.com/photo-1534353436294-0dbd4bdac845?w=800&q=80" alt="Bebidas" />
+    <div class="modal-body">
+      <div class="modal-label">Bebidas · Importadas de México</div>
+      <h2 class="modal-title">Bebidas &amp; Refrescos</h2>
+      <p class="modal-text">Los sabores que más extrañas de México. Desde los clásicos Jarritos hasta aguas frescas naturales, tenemos todo lo que necesitas para refrescarte.</p>
+      <ul class="modal-list">
+        <li>Jarritos, Boing, Jumex, Mundet</li>
+        <li>Aguas frescas: horchata, jamaica, tamarindo</li>
+        <li>Tepache y bebidas artesanales</li>
+        <li>Café de olla y atole</li>
+        <li>Cervezas mexicanas importadas</li>
+        <li>Jugos y néctares mexicanos</li>
+      </ul>
+      <a href="tel:4053054003" class="btn btn-red">📞 (405) 305-4003</a>
+    </div>
+  </div>
+</div>
+
+<div id="modal-botanas" class="modal-overlay" onclick="closeOut(event,'botanas')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('botanas')">✕</button>
+    <img class="modal-hero" src="https://images.unsplash.com/photo-1621939514649-280e2ee25f60?w=800&q=80" alt="Botanas" />
+    <div class="modal-body">
+      <div class="modal-label">Botanas &amp; Dulces · ¡Los originales!</div>
+      <h2 class="modal-title">Botanas &amp; Dulcería</h2>
+      <p class="modal-text">Desde los clásicos de siempre hasta lo más nuevo del mercado mexicano. Para los niños y para los grandes que no pueden olvidar el sabor de su infancia.</p>
+      <ul class="modal-list">
+        <li>Takis, Sabritas, Ruffles y Doritos mexicanos</li>
+        <li>Mazapán, Pulparindo, Tamaroca</li>
+        <li>Paletas mexicanas y helados importados</li>
+        <li>Chamoy, tajín y salsas botaneras</li>
+        <li>Chicharrones, tostadas y totopos</li>
+        <li>Obleas, pepitorias y alegrías</li>
+      </ul>
+      <a href="#horario" class="btn btn-red" onclick="closeModal('botanas')">📍 Visítanos en tienda</a>
+    </div>
+  </div>
+</div>
+
+<div id="modal-lacteos" class="modal-overlay" onclick="closeOut(event,'lacteos')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('lacteos')">✕</button>
+    <img class="modal-hero" src="https://images.unsplash.com/photo-1550583724-b2692b85b150?w=800&q=80" alt="Lácteos" />
+    <div class="modal-body">
+      <div class="modal-label">Lácteos &amp; Frescos</div>
+      <h2 class="modal-title">Quesos &amp; Lácteos Mexicanos</h2>
+      <p class="modal-text">Los quesos y lácteos que hacen falta en cada cocina mexicana. Frescos y de calidad, seleccionados especialmente para ti.</p>
+      <ul class="modal-list">
+        <li>Queso fresco, Oaxaca, Cotija y Panela</li>
+        <li>Crema mexicana y crema ácida</li>
+        <li>Mantequilla y queso crema</li>
+        <li>Tortillas de maíz y harina frescas</li>
+        <li>Leche evaporada y condensada Nestlé</li>
+        <li>Yogur y productos Lala importados</li>
+      </ul>
+      <a href="tel:4053054003" class="btn btn-red">📞 (405) 305-4003</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ── Modal ──
+  function openModal(id) {
+    document.getElementById('modal-' + id).classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal(id) {
+    document.getElementById('modal-' + id).classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  function closeOut(e, id) {
+    if (e.target === document.getElementById('modal-' + id)) closeModal(id);
+  }
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      ['abarrotes','carniceria','panaderia','bebidas','botanas','lacteos']
+        .forEach(id => closeModal(id));
+    }
+  });
+
+  // ── Nav scroll ──
+  window.addEventListener('scroll', () => {
+    document.querySelector('nav').style.background =
+      window.scrollY > 60 ? 'rgba(13,26,15,0.96)' : 'rgba(13,26,15,0.78)';
+  });
+
+  // ── Tipo de cambio en vivo ──
+  async function fetchRate() {
+    try {
+      const res = await fetch('https://api.frankfurter.app/latest?from=USD&to=MXN');
+      const data = await res.json();
+      const rate = data.rates.MXN;
+      const rateRev = (100 / rate).toFixed(4);
+      const now = new Date().toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' });
+
+      document.getElementById('rate-usd-mxn').textContent = rate.toFixed(2);
+      document.getElementById('rate-mxn-usd').textContent = '$' + rateRev;
+      document.getElementById('rate-time').textContent = 'Actualizado: ' + now;
+      document.getElementById('rate-big').textContent = rate.toFixed(2);
+    } catch (e) {
+      document.getElementById('rate-usd-mxn').textContent = '—';
+      document.getElementById('rate-mxn-usd').textContent = '—';
+      document.getElementById('rate-big').textContent = '—';
+    }
+  }
+  fetchRate();
+  setInterval(fetchRate, 5 * 60 * 1000); // actualizar cada 5 min
+</script>
+</body>
+</html>
